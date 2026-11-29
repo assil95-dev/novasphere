@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.pem
+.env
+ansible/inventory*.ini
+tfplan
+# .terraform.lock.hcl doit rester versionné (même version de provider en local et en CI)

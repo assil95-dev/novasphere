@@ -1,0 +1,32 @@
+resource "aws_iam_openid_connect_provider" "github" {
+  url            = "https://token.actions.githubusercontent.com"
+  client_id_list = ["sts.amazonaws.com"]
+}
+
+data "aws_iam_policy_document" "ci_trust" {
+  statement {
+    actions = ["sts:AssumeRoleWithWebIdentity"]
+
+    principals {
+      type        = "Federated"
+      identifiers = [aws_iam_openid_connect_provider.github.arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringLike"
+      variable = "token.actions.githubusercontent.com:sub"
+      values   = ["repo:<ORG>/<DEPOT>:ref:refs/heads/main", "repo:<ORG>/<DEPOT>:pull_request"]
+    }
+  }
+}
+
+resource "aws_iam_role" "ci" {
+  name               = "${var.project}-ci"
+  assume_role_policy = data.aws_iam_policy_document.ci_trust.json
+}

@@ -1,0 +1,5 @@
+# Copier en terraform.tfvars (jamais commité). Ne contient AUCUN secret.
+# Le secret se passe par variable d'environnement : export TF_VAR_app_secret="..."
+owner       = "prenom-nom"
+environment = "prod"
+vpc_cidr    = "10.20.0.0/16"
