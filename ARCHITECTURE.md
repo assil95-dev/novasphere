@@ -20,11 +20,21 @@
 On a deux environnements, dev (10.10.0.0/16) et prod (10.20.0.0/16). Ils utilisent le même
 module au même tag et chacun a son propre state dans le bucket S3.
 
+Chaîne de livraison : pull request -> GitHub Actions (fmt, validate, plan dev et prod en
+commentaire, scan checkov) -> relecture et merge sur main -> apply de dev -> approbation ->
+apply de prod. Les deux apply partent du fichier de plan et vérifient que la page répond.
+
 ## Les choix qu'on a faits
 
 Deux dossiers envs/dev et envs/prod plutôt que des workspaces. Les workspaces sont
 interdits par le cahier des charges, et avec deux dossiers on voit tout de suite ce qui
 change entre les environnements.
+
+Le module web dans un dépôt à part, appelé par un tag (v1.0.0 puis v1.0.1). Un tag publié
+ne bouge jamais, donc dev et prod savent exactement quelle version ils utilisent, et une
+modification du module ne touche pas la prod tant qu'on n'a pas changé le tag. On l'a vécu :
+le premier apply a échoué sur la description d'un Security Group, on a corrigé le module,
+publié v1.0.1 et changé la référence par pull request.
 
 Des subnets publics et pas de NAT Gateway. Une NAT coûte à l'heure, donc on a préféré des
 instances avec une IP publique. Pour compenser, leur Security Group n'accepte que
@@ -33,11 +43,16 @@ l'ALB et il n'y a aucun port SSH.
 Un script de démarrage tout simple (Apache) plutôt qu'une image Packer ou Ansible. Il est
 court, on peut le relire en entier, et ça suffit pour servir une page.
 
+L'AMI est choisie par son nom exact (ami_name_pattern). Avec un motif, une nouvelle AMI
+Amazon changerait le plan sans qu'on ait touché au code.
+
 Le secret est écrit avec value_wo et une variable éphémère. Comme ça Terraform l'envoie à AWS
 sans le garder dans le state ni dans le plan.
 
 Un secret par environnement (APP_SECRET dans les environnements GitHub) plutôt qu'un seul
-secret pour le dépôt. Prod ne lit pas le secret de dev, et prod est derrière une approbation.
+secret pour le dépôt. Chaque instance ne lit que le chemin de son environnement, et prod est
+derrière une approbation. Dans le lab, LabInstanceProfile a plus de droits que nécessaire ;
+la politique IAM qu'on voudrait est dans SECURITE.md.
 
 Pas d'OIDC dans le lab, il est refusé. La CI utilise donc les clés de session du référent AWS.
 On a écrit l'OIDC dans un fichier .exemple pour montrer comment ça se ferait sur un compte normal.
