@@ -1,12 +1,11 @@
-# Reste à faire
+Publier le module et poser le tag v1.0.0 : Assil Fehim
+Mettre le nom exact de l'AMI dans ami_name_pattern et vérifier que le plan est vide : Assil Fehim
+Lancer le scan checkov et mettre les vrais résultats dans SECURITE.md : Yassine Belazzoug
+Relire le README en suivant les étapes depuis zéro : Yassine Belazzoug
+Relire ARCHITECTURE.md et vérifier que le schéma correspond à l'infra déployée : Jibril Benhamma
+Afficher l'adresse de la page dans le log du workflow d'apply : Jibril Benhamma
+Compléter le README du module (exemple d'appel, tests avec terraform test) : Yanis Betta
+Préparer et chronométrer le déroulé de la démo (7 minutes) : Yanis Betta
+Poser le tag rendu-final avant la date de gel : Assil Fehim
 
-(à remplir en fin de séance 9, avec les noms et les signatures)
-
-- Publier le module et poser le tag v1.0.0 : <nom>
-- Lancer le scan checkov et mettre les vrais résultats dans SECURITE.md : <nom>
-- Mettre le nom exact de l'AMI dans ami_name_pattern et vérifier que le plan est vide : <nom>
-- Relire le README en suivant les étapes depuis zéro : <nom>
-- Répéter la démonstration (pull request, plan, merge, déploiement, page, secret) : toute l'équipe
-- Poser le tag rendu-final avant la date de gel : <nom>
-
-Signatures : <noms>
+Signatures : Assil Fehim, Yassine Belazzoug, Jibril Benhamma, Yanis Betta
