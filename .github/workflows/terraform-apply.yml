@@ -98,4 +98,24 @@ jobs:
         working-directory: envs/${{ matrix.env }}
     env:
       TF_VAR_environment: ${{ matrix.env }}
-... (21 lignes restantes)
+      TF_VAR_vpc_cidr: ${{ matrix.cidr }}
+      # valeur bidon, juste pour le plan
+      TF_VAR_app_secret: valeur-factice-pour-le-plan
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~1.14"
+          terraform_wrapper: false
+      - run: terraform init -input=false
+      - name: détection de dérive
+        run: |
+          set +e
+          terraform plan -input=false -no-color -detailed-exitcode
+          code=$?
+          set -e
+          # code 2 = dérive
+          if [ "$code" -eq 2 ]; then
+            echo "::error::Dérive détectée sur ${{ matrix.env }}"
+          fi
+          exit "$code"
