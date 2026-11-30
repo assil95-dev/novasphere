@@ -49,9 +49,9 @@ variable "max_size" {
 }
 
 variable "ami_name_pattern" {
-  description = "Motif du nom de l'AMI Amazon Linux 2023. Voir README (épingler pour un plan vide stable)."
+  description = "Nom exact de l'AMI Amazon Linux 2023, épinglé pour que le plan reste vide."
   type        = string
-  default     = "al2023-ami-2023.*-kernel-6.1-x86_64"
+  default     = "al2023-ami-2023.12.20261127.0-kernel-6.1-x86_64"
 }
 
 variable "app_secret" {
