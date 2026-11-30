@@ -14,15 +14,15 @@ et il est appelé avec un tag.
 
 ## Déployer depuis zéro
 
-1. Dans envs/dev/main.tf et envs/prod/main.tf, remplacer `<ORG>` par le compte GitHub qui
+1. Dans envs/dev/main.tf et envs/prod/main.tf, remplacer `assil95-dev` par le compte GitHub qui
    héberge le module. Publier le module avec le tag v1.0.0 (`git tag v1.0.0 && git push --tags`).
 2. Dans le lab, ouvrir AWS Details puis AWS CLI, et copier le bloc dans `~/.aws/credentials`.
    Vérifier avec `aws sts get-caller-identity`.
 3. Créer le bucket du state avec `./scripts/bootstrap-backend.sh`. Il modifie les deux
    backend.tf, il faut commiter le résultat.
-4. Se connecter avec `gh auth login`, puis lancer `./scripts/ci-secrets.sh <ORG>/<DEPOT>` pour
+4. Se connecter avec `gh auth login`, puis lancer `./scripts/ci-secrets.sh assil95-dev/novasphere` pour
    envoyer les identifiants du lab dans les secrets du dépôt (à refaire à chaque Start Lab,
-   ils durent 4 heures). Ensuite `./scripts/init-app-secrets.sh <ORG>/<DEPOT>` crée les
+   ils durent 4 heures). Ensuite `./scripts/init-app-secrets.sh assil95-dev/novasphere` crée les
    secrets applicatifs de dev et de prod.
 5. Sur GitHub, protéger la branche main (pull request obligatoire, une approbation,
    approbations annulées par un nouveau push, pas de force-push, règle valable aussi pour
