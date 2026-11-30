@@ -21,7 +21,7 @@ data "aws_iam_policy_document" "ci_trust" {
     condition {
       test     = "StringLike"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:<ORG>/<DEPOT>:ref:refs/heads/main", "repo:<ORG>/<DEPOT>:pull_request"]
+      values   = ["repo:assil95-dev/novasphere:ref:refs/heads/main", "repo:assil95-dev/novasphere:pull_request"]
     }
   }
 }
