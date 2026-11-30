@@ -46,6 +46,7 @@ jobs:
       - name: vérification de la page
         run: |
           DNS="$(terraform output -raw alb_dns_name)"
+          echo "Page : http://${DNS}/"
           curl -fsS --retry 30 --retry-delay 10 --retry-all-errors "http://${DNS}/" \
             | tee /tmp/page.html | grep -i "dev"
           grep -q "secret chargé : oui" /tmp/page.html
@@ -76,6 +77,7 @@ jobs:
       - name: vérification de la page
         run: |
           DNS="$(terraform output -raw alb_dns_name)"
+          echo "Page : http://${DNS}/"
           curl -fsS --retry 30 --retry-delay 10 --retry-all-errors "http://${DNS}/" \
             | tee /tmp/page.html | grep -i "prod"
           grep -q "secret chargé : oui" /tmp/page.html
