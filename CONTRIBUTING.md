@@ -15,3 +15,4 @@
 - A la fin de chaque session, on détruit l'ALB et les instances.
 - Pour une question dans le canal de l'équipe, on met une question précise avec le message
   d'erreur en entier.
+- Avant chaque session : Start Lab, puis scripts/ci-secrets.sh. Après chaque session : terraform destroy en prod puis en dev.
