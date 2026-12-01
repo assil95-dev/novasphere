@@ -19,7 +19,7 @@ locals {
 
 module "web" {
 
-  source = "git::https://github.com/assil95-dev/terraform-aws-novasphere-web.git?ref=v1.0.1"
+  source = "git::https://github.com/assil95-dev/terraform-aws-novasphere-web.git?ref=v1.1.0"
 
   project               = var.project
   environment           = var.environment
